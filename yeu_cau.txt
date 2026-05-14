@@ -1,0 +1,16 @@
+Build một “Pin Button Component” dựa trên requirement và design được cung cấp sẵn.
+
+Challenge sẽ bao gồm các phần như:
+• State & interaction handling
+• Light/Dark mode compatibility
+• Event handling logic
+• Component structure & maintainability
+• Prompting strategy khi làm việc cùng AI tools
+
+Anh/chị/em có thể sử dụng bất kỳ AI tools nào trong quá trình thực hiện như ChatGPT, Cursor, Copilot, Claude, Gemini hoặc các công cụ khác phù hợp với workflow cá nhân.
+Kết quả: chỉ ghi nhận kết quả là code trên 1 public git repository (giám khảo có thể clone code về và chạy được trên local)
+
+Mục tiêu của workshop không chỉ là “code nhanh hơn”, mà còn là cơ hội để cùng trải nghiệm:
+• AI đang thay đổi workflow development như thế nào
+• Prompting ảnh hưởng tới chất lượng implementation ra sao
+• Làm thế nào để phối hợp hiệu quả hơn giữa developer và AI trong thực tế

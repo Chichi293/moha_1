@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pin Button — Demo</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fafafa;
+        --fg: #1a1a1a;
+        --muted: #666;
+        --panel: #ffffff;
+        --panel-border: #e2e2e2;
+        --code-bg: #f1f1f1;
+        --link: #1a6dd0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121212;
+          --fg: #ececec;
+          --muted: #9a9a9a;
+          --panel: #1c1c1c;
+          --panel-border: #2c2c2c;
+          --code-bg: #2a2a2a;
+          --link: #6cb1ff;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+          Ubuntu, Cantarell, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        line-height: 1.5;
+        padding: 32px 24px 80px;
+      }
+      main { max-width: 760px; margin: 0 auto; }
+      h1 { margin: 0 0 4px; font-size: 28px; }
+      .lede { color: var(--muted); margin: 0 0 32px; }
+      h2 { font-size: 18px; margin: 32px 0 12px; }
+      section {
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .row {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+      button.ctrl {
+        appearance: none;
+        background: transparent;
+        color: inherit;
+        border: 1px solid var(--panel-border);
+        border-radius: 6px;
+        padding: 6px 12px;
+        font: inherit;
+        cursor: pointer;
+      }
+      button.ctrl:hover { border-color: var(--muted); }
+      code, pre {
+        background: var(--code-bg);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+      }
+      code { padding: 1px 6px; border-radius: 4px; }
+      pre { padding: 12px; border-radius: 8px; overflow-x: auto; }
+      .log {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        background: var(--code-bg);
+        border-radius: 8px;
+        padding: 12px;
+        height: 140px;
+        overflow-y: auto;
+        white-space: pre-wrap;
+      }
+      .status { color: var(--muted); font-size: 13px; }
+      .label { font-size: 13px; color: var(--muted); min-width: 80px; }
+      .placeholder {
+        flex: 1;
+        min-height: 40px;
+        border: 1px dashed var(--panel-border);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Pin Button</h1>
+      <p class="lede">
+        Reusable web component. Theme follows your OS setting — toggle dark
+        mode in OS/browser to see it adapt live.
+      </p>
+
+      <section>
+        <h2>1 — Pin / Unpin (R2)</h2>
+        <div class="row">
+          <pin-button id="demo-toggle"></pin-button>
+          <span class="status" id="toggle-status">unpinned</span>
+        </div>
+        <div class="row" style="margin-top: 12px">
+          <div class="controls">
+            <button class="ctrl" data-action="set-pinned">Set pinned</button>
+            <button class="ctrl" data-action="set-unpinned">Set unpinned</button>
+            <button class="ctrl" data-action="toggle">toggle()</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>2 — Visibility (R1)</h2>
+        <div class="row">
+          <pin-button id="demo-visibility"></pin-button>
+          <div class="placeholder">
+            Surrounding content — note no gap appears when the button is
+            hidden.
+          </div>
+        </div>
+        <div class="row" style="margin-top: 12px">
+          <div class="controls">
+            <button class="ctrl" data-action="hide">Hide</button>
+            <button class="ctrl" data-action="show">Show</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>3 — Event log</h2>
+        <p class="status">
+          Listening for <code>pin</code>, <code>unpin</code>,
+          <code>change</code>, and <code>visibilitychange</code> events on the
+          buttons above. Hover does <em>not</em> fire events (R3).
+        </p>
+        <div class="log" id="log"></div>
+        <div class="controls" style="margin-top: 8px">
+          <button class="ctrl" id="clear-log">Clear</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>4 — Usage</h2>
+        <pre>&lt;script type="module" src="./src/pin-button.js"&gt;&lt;/script&gt;
+
+&lt;pin-button&gt;&lt;/pin-button&gt;
+&lt;pin-button pinned&gt;&lt;/pin-button&gt;
+
+&lt;script&gt;
+  const btn = document.querySelector('pin-button');
+  btn.pinned = true;          // set state
+  btn.toggle();               // flip state
+  btn.hidden = true;          // hide
+  btn.addEventListener('pin',   () =&gt; {});
+  btn.addEventListener('unpin', () =&gt; {});
+&lt;/script&gt;</pre>
+      </section>
+    </main>
+
+    <script type="module">
+      import './src/pin-button.js';
+
+      const log = document.getElementById('log');
+      const append = (msg) => {
+        const ts = new Date().toLocaleTimeString();
+        log.textContent = `[${ts}] ${msg}\n` + log.textContent;
+      };
+
+      const toggleBtn = document.getElementById('demo-toggle');
+      const status = document.getElementById('toggle-status');
+      const visBtn = document.getElementById('demo-visibility');
+
+      const updateStatus = () => {
+        status.textContent = toggleBtn.pinned ? 'pinned' : 'unpinned';
+      };
+      updateStatus();
+
+      toggleBtn.addEventListener('pin', () => {
+        append('toggle button → pin');
+        updateStatus();
+      });
+      toggleBtn.addEventListener('unpin', () => {
+        append('toggle button → unpin');
+        updateStatus();
+      });
+      toggleBtn.addEventListener('change', (e) => {
+        append(`toggle button → change { pinned: ${e.detail.pinned} }`);
+      });
+
+      visBtn.addEventListener('pin', () => append('visibility button → pin'));
+      visBtn.addEventListener('unpin', () => append('visibility button → unpin'));
+      visBtn.addEventListener('visibilitychange', (e) =>
+        append(`visibility button → visibilitychange { hidden: ${e.detail.hidden} }`)
+      );
+
+      document.querySelectorAll('[data-action]').forEach((el) => {
+        el.addEventListener('click', () => {
+          switch (el.dataset.action) {
+            case 'set-pinned':   toggleBtn.pinned = true;  break;
+            case 'set-unpinned': toggleBtn.pinned = false; break;
+            case 'toggle':       toggleBtn.toggle();       break;
+            case 'hide':         visBtn.hidden = true;     break;
+            case 'show':         visBtn.hidden = false;    break;
+          }
+        });
+      });
+
+      document.getElementById('clear-log').addEventListener('click', () => {
+        log.textContent = '';
+      });
+    </script>
+  </body>
+</html>
